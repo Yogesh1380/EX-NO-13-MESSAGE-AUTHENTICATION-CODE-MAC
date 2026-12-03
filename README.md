@@ -1,4 +1,4 @@
-# EX-NO-13-MESSAGE-AUTHENTICATION-CODE-MAC
+# EX NO-13-MESSAGE-AUTHENTICATION-CODE-MAC
 
 ## AIM:
 To implement MESSAGE AUTHENTICATION CODE(MAC)
@@ -25,10 +25,43 @@ To implement MESSAGE AUTHENTICATION CODE(MAC)
 5. Security: The security of the MAC relies on the secret key \( K \) and the strength of the hash function \( H \), ensuring that an attacker cannot forge a valid MAC without knowledge of the key.
 
 ## Program:
+```
 
+#include <stdio.h>
+#include <string.h>
 
+int main()
+{
+    char message[100], key[100];
+    unsigned int mac = 0, verify = 0;
+    int i;
+
+    printf("Enter the message: ");
+    scanf(" %[^\n]", message);
+
+    printf("Enter the secret key: ");
+    scanf(" %[^\n]", key);
+    for(i = 0; message[i] != '\0'; i++)
+        mac = mac + message[i] * key[i % strlen(key)];
+
+    printf("\nGenerated MAC: %u\n", mac);
+    for(i = 0; message[i] != '\0'; i++)
+        verify = verify + message[i] * key[i % strlen(key)];
+
+    if(mac == verify)
+        printf("MAC Verification Successful\n");
+    else
+        printf("MAC Verification Failed\n");
+
+    return 0;
+}
+
+```
 
 ## Output:
+
+<img width="601" height="245" alt="image" src="https://github.com/user-attachments/assets/1dc0eb67-db65-40e4-8dbc-2d483b704ac2" />
+
 
 
 ## Result:
